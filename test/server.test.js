@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { request } from 'node:http';
 import { createApp, loadConfig, validateMessages } from '../server.js';
 
 const config = {
@@ -30,7 +31,8 @@ test('validates configuration without leaking keys', () => {
     AZURE_OPENAI_ENDPOINT: config.endpoint,
     AZURE_OPENAI_API_KEY: config.apiKey,
   }).port, 3000);
-  assert.throws(() => loadConfig({}), /API_KEY/);
+  assert.throws(() => loadConfig({}), /ENDPOINT/);
+  assert.throws(() => loadConfig({ AZURE_OPENAI_ENDPOINT: config.endpoint }), /API_KEY/);
   for (const endpoint of ['http://example.openai.azure.com', 'https://evil.example', 'https://example.openai.azure.com/path']) {
     assert.throws(() => loadConfig({ AZURE_OPENAI_ENDPOINT: endpoint, AZURE_OPENAI_API_KEY: 'key' }));
   }
@@ -95,7 +97,15 @@ test('rejects cross-origin, non-JSON, invalid messages and large payloads before
   assert.equal((await fetch(`${url}/api/chat`, {
     method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' }, body: '{',
   })).status, 400);
-  assert.equal((await fetch(url, { headers: { Host: 'other.example' } })).status, 403);
+  const hostStatus = await new Promise((resolve, reject) => {
+    const req = request(url, { headers: { Host: 'other.example' } }, response => {
+      response.resume();
+      resolve(response.statusCode);
+    });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal(hostStatus, 403);
   assert.equal(calls, 0);
 });
 
