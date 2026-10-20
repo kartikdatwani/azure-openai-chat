@@ -1,0 +1,13 @@
+{
+  "name": "azure-openai-chat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, server-backed chat with Azure OpenAI",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}

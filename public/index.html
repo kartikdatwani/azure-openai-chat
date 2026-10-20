@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Azure OpenAI Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <a class="brand" href="/" aria-label="Azure OpenAI Chat home"><span class="brand-icon">a</span> azure<span class="brand-light">chat</span></a>
+      <button id="reset" class="new-chat" type="button">+ New chat</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Local workspace<p>Your key stays on the server.<br>Messages are not saved locally.</p></div>
+    </aside>
+    <main>
+      <header><div><span class="eyebrow">PERSONAL WORKSPACE</span><h1>Azure OpenAI Chat</h1></div><span id="model" class="model">Connecting...</span></header>
+      <section id="messages" class="messages" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
+        <div id="welcome" class="welcome">
+          <span class="welcome-icon" aria-hidden="true">*</span>
+          <p class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</p>
+          <h2>What are we exploring today?</h2>
+          <p>A place to think out loud, untangle ideas, and make something great.</p>
+          <div class="suggestions">
+            <button type="button" data-prompt="Explain a complex topic in simple terms. Let's start with how large language models work."><strong>Understand something</strong><span>Make the complex feel simple &rarr;</span></button>
+            <button type="button" data-prompt="Help me brainstorm a small, useful app I could build over a weekend."><strong>Find a fresh idea</strong><span>Start with a little inspiration &rarr;</span></button>
+            <button type="button" data-prompt="Help me write a clear, friendly email. Ask me what it should cover."><strong>Get the words right</strong><span>Turn a thought into a first draft &rarr;</span></button>
+          </div>
+        </div>
+      </section>
+      <div class="composer-area">
+        <div id="error" class="error" role="alert" hidden></div>
+        <form id="chat-form">
+          <label class="sr-only" for="prompt">Message</label>
+          <textarea id="prompt" placeholder="Ask anything, or start with an idea..." rows="2" maxlength="8000" required></textarea>
+          <div class="composer-footer"><span id="hint">Enter to send &middot; Shift + Enter for a new line</span><button id="send" type="submit" aria-label="Send message">Send &uarr;</button></div>
+        </form>
+        <p class="disclaimer">AI can make mistakes. Messages are sent to Azure OpenAI. Usage is billable; no custom $20 cap is configured.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
